@@ -8,7 +8,9 @@
     "build": "esbuild src/hook-entry.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/hook.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "package": "pnpm build && node scripts/package.mjs",
+    "check": "pnpm typecheck && pnpm build && pnpm test"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

@@ -1,0 +1,80 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build, Verify & Publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build bundle
+        run: pnpm build
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Package plugin zip and verify tag matches version
+        run: node scripts/package.mjs --expected-version "${GITHUB_REF_NAME}"
+
+      - name: Verify zip integrity and checksum
+        run: |
+          unzip -t "release/open-in-editor-${GITHUB_REF_NAME}.zip"
+          (cd release && sha256sum -c "open-in-editor-${GITHUB_REF_NAME}.zip.sha256")
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ZIP="release/open-in-editor-${TAG}.zip"
+          SHA="release/open-in-editor-${TAG}.zip.sha256"
+
+          gh release create "${TAG}" "${ZIP}" "${SHA}" \
+            --title "Open in Editor ${TAG}" \
+            --generate-notes \
+            --notes "$(cat <<EOF
+          ### Installation
+
+          Download \`open-in-editor-${TAG}.zip\` below and extract it into your Antigravity plugins directory:
+
+          \`\`\`bash
+          unzip open-in-editor-${TAG}.zip -d ~/.gemini/config/plugins
+          \`\`\`
+
+          Or install via the Antigravity CLI:
+
+          \`\`\`bash
+          unzip open-in-editor-${TAG}.zip
+          agy plugin install ./open-in-editor
+          \`\`\`
+
+          > Requires Node.js 20+ and the Zed CLI (\`zed\` or \`zeditor\`) on your \`PATH\` (or set \`ZED_BIN\`).
+          EOF
+          )"
