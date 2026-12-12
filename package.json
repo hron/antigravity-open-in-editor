@@ -1,13 +1,11 @@
 {
   "name": "antigravity-open-in-editor",
   "version": "0.2.0",
-  "description": "Instant zero-LLM /open-in-editor hook and keyboard-shortcut CLI launcher for opening the active Antigravity workspace in Zed.",
+  "description": "Instant zero-LLM /open-in-editor hook for opening the active Antigravity workspace in Zed.",
   "type": "module",
   "private": true,
   "scripts": {
-    "build:hook": "esbuild src/hook-entry.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/hook.mjs",
-    "build:cli": "esbuild src/cli-entry.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/cli.mjs",
-    "build": "pnpm run build:hook && pnpm run build:cli",
+    "build": "esbuild src/hook-entry.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/hook.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"

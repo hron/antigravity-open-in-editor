@@ -2,24 +2,19 @@
 
 Instantly opens the active Antigravity workspace directory in **Zed** (`zed <workspace>`) with **zero LLM calls**, **zero Git scanning**, and **zero side-pane panels**.
 
-## Two Ways to Trigger
+## Usage
 
-1. **`/open-in-editor` in Antigravity chat (instant, zero LLM)**
-   - Intercepted by a `PreInvocation` hook (`dist/hook.mjs`) *before* the model is called.
-   - Immediately spawns `zed <workspace>` and terminates the turn (`terminationBehavior: "terminate"`).
-   - Also accepts an optional path: `/open-in-editor ~/src/my-project`.
+Run `/open-in-editor` in Antigravity chat:
 
-2. **Single-keystroke keyboard shortcut (OS / WM hotkey)**
-   - The hook automatically keeps the active workspace path in `~/.gemini/antigravity/plugin_data/open-in-editor/workspace.json`.
-   - Bind any desktop/WM shortcut (Hyprland, Sway, GNOME, KDE, i3, etc.) to:
-     ```bash
-     /home/algus/src/antigravity-open-in-editor/bin/open-in-editor
-     ```
-   - Pressing your shortcut opens/focuses Zed directly in the current Antigravity workspace in ~20ms.
+- Intercepted by a `PreInvocation` hook (`dist/hook.mjs`) *before* the model is called.
+- Immediately spawns `zed <workspace>` and terminates the turn (`terminationBehavior: "terminate"`).
+- Also accepts an optional path: `/open-in-editor ~/src/my-project`.
 
 ## Installation
 
 ```bash
+git clone https://github.com/hron/antigravity-open-in-editor.git ~/src/antigravity-open-in-editor
+cd ~/src/antigravity-open-in-editor
 pnpm install
 pnpm build
 ln -s ~/src/antigravity-open-in-editor ~/.gemini/config/plugins/open-in-editor
@@ -35,7 +30,7 @@ ln -s ~/src/antigravity-open-in-editor ~/.gemini/config/plugins/open-in-editor
 ```bash
 pnpm test       # Run Vitest unit tests
 pnpm typecheck  # Strict TypeScript check
-pnpm build      # Bundle zero-dependency dist/hook.mjs and dist/cli.mjs
+pnpm build      # Bundle zero-dependency dist/hook.mjs
 ```
 
 ### Adding Another Editor

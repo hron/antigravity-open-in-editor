@@ -1,8 +1,10 @@
 {
   "name": "open-in-editor",
   "displayName": "Open in Editor",
-  "description": "Instantly open the active workspace in Zed with zero LLM calls via /open-in-editor or a keyboard-shortcut CLI launcher.",
+  "description": "Instantly open the active workspace in Zed with zero LLM calls via /open-in-editor.",
   "version": "0.2.0",
+  "homepage": "https://github.com/hron/antigravity-open-in-editor",
+  "repository": "https://github.com/hron/antigravity-open-in-editor",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "/open-in-editor"
