@@ -1,0 +1,10 @@
+{
+  "name": "open-in-editor",
+  "displayName": "Open in Editor",
+  "description": "Instantly open the active workspace in Zed with zero LLM calls via /open-in-editor or a keyboard-shortcut CLI launcher.",
+  "version": "0.2.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/open-in-editor"
+  ]
+}
